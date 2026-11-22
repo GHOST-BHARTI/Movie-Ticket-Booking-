@@ -1,0 +1,62 @@
+# Starts MongoDB (as a single-node replica set, needed for transactions), Redis,
+# the API and the background worker.
+#
+#   docker compose up -d mongo redis      # just the databases, run the API with npm run dev
+#   docker compose up --build             # everything
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Initialises the replica set on first start, then reports healthy.
+      test: >
+        mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 5s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/movie_booking?directConnection=true
+      REDIS_URL: redis://redis:6379
+      # Keep dev routes (simulated payments) available in the compose demo.
+      NODE_ENV: development
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: ./server
+    command: ["node", "src/workers/ticketWorker.js"]
+    env_file: ./server/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/movie_booking?directConnection=true
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
