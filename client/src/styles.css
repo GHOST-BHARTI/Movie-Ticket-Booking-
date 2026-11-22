@@ -115,6 +115,7 @@ code { font-size: 0.9em; background: var(--velvet); padding: 0.1em 0.4em; border
 .board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
 .board-intro h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.03em; }
 .board-intro p { margin-top: 14px; color: var(--rose); max-width: 38ch; }
+.board-intro .waking { color: var(--marigold); }
 .board-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .board-list li { border-bottom: 1px solid var(--line); }
 .board-row {

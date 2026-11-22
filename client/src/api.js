@@ -1,5 +1,10 @@
 // Small fetch wrapper: adds the JWT, turns error responses into exceptions,
 // and tells the app when the session has expired.
+
+// Where the API lives. Empty in development (Vite proxies /api to localhost:5000);
+// set VITE_API_URL to the deployed API's address when building for production.
+export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 let onUnauthorized = () => {};
 export function setUnauthorizedHandler(fn) {
   onUnauthorized = fn;
@@ -20,7 +25,7 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
 
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${API_URL}/api${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,

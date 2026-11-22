@@ -34,6 +34,10 @@ React client ──HTTP──> Express API ──> MongoDB (users, movies, shows
 
 Node.js, Express, MongoDB (Mongoose, transactions), Redis (ioredis, Lua, pub/sub), BullMQ, Socket.io, JWT, Zod, express-rate-limit, Helmet, Nodemailer, QRCode, Docker Compose, React 18 + React Router + Vite.
 
+## Live deployment
+
+The project deploys for free on Render (API, Redis, frontend) with MongoDB Atlas. Step-by-step instructions are in [DEPLOY.md](DEPLOY.md).
+
 ## Getting started
 
 Requirements: Node.js 20+, Docker.

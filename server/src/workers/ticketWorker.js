@@ -1,5 +1,6 @@
 import { Worker } from 'bullmq';
 import QRCode from 'qrcode';
+import { pathToFileURL } from 'node:url';
 import { connectDB, disconnectDB } from '../config/db.js';
 import { createQueueConnection } from '../config/redis.js';
 import { BOOKING_QUEUE, JOBS } from '../queues/bookingQueue.js';
@@ -11,8 +12,11 @@ import { expireBooking } from '../services/bookingService.js';
 import { sendTicketEmail } from '../services/emailService.js';
 
 /**
- * Background worker. Runs as its own process (npm run worker) so slow tasks never
- * block API requests, and so it can be scaled separately.
+ * Background worker: expires unpaid holds and emails QR tickets.
+ *
+ * Normally runs as its own process (`npm run worker`) so slow tasks never block API
+ * requests and it can be scaled separately. With RUN_WORKER=true the API starts it
+ * in-process instead, which is handy on free hosting where extra processes cost money.
  */
 
 async function processSendTicket(bookingId) {
@@ -36,9 +40,8 @@ async function processSendTicket(bookingId) {
   return { sent: true };
 }
 
-async function main() {
-  await connectDB();
-
+/** Starts consuming jobs. Assumes MongoDB is already connected. */
+export function startWorker() {
   const worker = new Worker(
     BOOKING_QUEUE,
     async (job) => {
@@ -57,17 +60,24 @@ async function main() {
   worker.on('completed', (job, result) => console.log(`[worker] ${job.name} ${job.id} done`, result));
   worker.on('failed', (job, err) => console.error(`[worker] ${job?.name} ${job?.id} failed: ${err.message}`));
   console.log('[worker] waiting for jobs');
-
-  const shutdown = async () => {
-    await worker.close();
-    await disconnectDB();
-    process.exit(0);
-  };
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
+  return worker;
 }
 
-main().catch((err) => {
-  console.error('[worker] failed to start', err);
-  process.exit(1);
-});
+// Run standalone only when this file is executed directly (npm run worker).
+const runDirectly = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (runDirectly) {
+  (async () => {
+    await connectDB();
+    const worker = startWorker();
+    const shutdown = async () => {
+      await worker.close();
+      await disconnectDB();
+      process.exit(0);
+    };
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
+  })().catch((err) => {
+    console.error('[worker] failed to start', err);
+    process.exit(1);
+  });
+}

@@ -13,7 +13,7 @@ const roomFor = (showId) => `show:${showId}`;
  */
 export function initRealtime(httpServer) {
   const io = new Server(httpServer, {
-    cors: { origin: env.clientUrl },
+    cors: { origin: env.clientUrls },
     serveClient: false,
   });
 

@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
-import { env, isProd } from './config/env.js';
+import { env } from './config/env.js';
 import { redis } from './config/redis.js';
 import authRoutes from './routes/authRoutes.js';
 import movieRoutes from './routes/movieRoutes.js';
@@ -17,7 +17,7 @@ export function createApp() {
 
   app.set('trust proxy', 1);
   app.use(helmet());
-  app.use(cors({ origin: env.clientUrl }));
+  app.use(cors({ origin: env.clientUrls }));
 
   // Webhooks must be mounted BEFORE express.json(), because they need the raw body
   // to verify the signature.
@@ -40,7 +40,8 @@ export function createApp() {
   app.use('/api/movies', movieRoutes);
   app.use('/api/shows', showRoutes);
   app.use('/api/bookings', bookingRoutes);
-  if (!isProd) app.use('/api/dev', devRoutes);
+  // Simulated payment gateway for demos; never enable alongside a real gateway.
+  if (env.enableTestPayments) app.use('/api/dev', devRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

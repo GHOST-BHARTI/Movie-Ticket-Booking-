@@ -9,7 +9,8 @@ import { buildPaymentEvent, signPayload } from '../services/paymentService.js';
 
 /**
  * Development-only routes. They play the role of the payment gateway so the whole
- * flow can be demoed without a real gateway account. Never mounted in production.
+ * flow can be demoed without a real gateway account. Mounted only when
+ * ENABLE_TEST_PAYMENTS is on (default: on in development, off in production).
  */
 const router = Router();
 

@@ -9,6 +9,14 @@ export default function Home() {
   const [shows, setShows] = useState({});
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
+  const [slow, setSlow] = useState(false);
+
+  // Free hosting puts the API to sleep when idle; the first request can take up to a minute.
+  useEffect(() => {
+    if (movies) return undefined;
+    const t = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(t);
+  }, [movies]);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -67,6 +75,9 @@ export default function Home() {
         <div className="board-intro">
           <h1 id="board-title">Starting soon</h1>
           <p>Pick a show and choose your seats. Seats update live as other people book.</p>
+          {!movies && slow && (
+            <p className="waking" role="status">Waking the server up. On free hosting this can take up to a minute.</p>
+          )}
         </div>
         <ol className="board-list">
           {!movies &&
