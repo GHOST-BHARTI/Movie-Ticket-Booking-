@@ -33,14 +33,15 @@ export function runtime(minutes) {
  * so the same film always looks the same without storing images.
  */
 const POSTER_PALETTES = [
-  ['#7A2E3A', '#E5A23A'],
-  ['#1F4E5A', '#9ED0C6'],
-  ['#4B2A63', '#F08A7E'],
-  ['#2F3D2A', '#D9C27A'],
-  ['#5C2418', '#F2B48C'],
-  ['#233057', '#B9C6F2'],
-  ['#3D2A1E', '#E8D3A8'],
-  ['#5A1F45', '#F5C2D6'],
+  // Tones of the slate palette, so posters sit with the rest of the page.
+  ['#253745', '#CCD0CF'],
+  ['#4A5C6A', '#CCD0CF'],
+  ['#9BA8AB', '#06141B'],
+  ['#11212D', '#9BA8AB'],
+  ['#CCD0CF', '#11212D'],
+  ['#1B2D3A', '#CCD0CF'],
+  ['#384A58', '#CCD0CF'],
+  ['#738289', '#06141B'],
 ];
 
 export function posterColors(title = '') {

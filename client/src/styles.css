@@ -1,22 +1,23 @@
 /* Talkies: a single-screen cinema, after dark.
-   Velvet plum surfaces, paper tickets, one marigold accent for "yours". */
+   Slate palette: #06141B #11212D #253745 #4A5C6A #9BA8AB #CCD0CF.
+   Deep slate surfaces, pale paper tickets, the palest tone marks "yours". */
 
 :root {
-  --plum: #22101b;
-  --velvet: #3a1a2c;
-  --velvet-2: #4a2439;
-  --line: #5a3449;
-  --paper: #f2e6cc;
-  --paper-ink: #2a1620;
-  --paper-muted: #7a6455;
-  --marigold: #e5a23a;
-  --marigold-deep: #c9851f;
-  --teal: #3e8c86;
-  --rose: #c7a6b4;
-  --rose-dim: #9c7a88;
-  --sold: #4a2439;
-  --danger: #e2786b;
-  --ok: #7fc8a9;
+  --plum: #06141b;
+  --velvet: #11212d;
+  --velvet-2: #253745;
+  --line: #253745;
+  --paper: #ccd0cf;
+  --paper-ink: #06141b;
+  --paper-muted: #4a5c6a;
+  --marigold: #ccd0cf;
+  --marigold-deep: #9ba8ab;
+  --teal: #5b6e7c; /* #4A5C6A lifted slightly so seat outlines reach 3:1 */
+  --rose: #9ba8ab;
+  --rose-dim: #7a8a93; /* between #4A5C6A and #9BA8AB, readable on #06141B */
+  --sold: #253745;
+  --danger: #e2877b;
+  --ok: #8fcbb3;
 
   --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
@@ -93,7 +94,7 @@ code { font-size: 0.9em; background: var(--velvet); padding: 0.1em 0.4em; border
 .text-button:hover { color: var(--paper); }
 
 /* ---------- Navigation ---------- */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(34, 16, 27, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--velvet); }
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(6, 20, 27, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--velvet); }
 .nav-inner { max-width: var(--page); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); letter-spacing: -0.02em; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
@@ -186,11 +187,11 @@ div.poster::before {
 .times { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .time-slot {
   display: grid; gap: 2px; padding: 12px 18px; min-width: 140px; text-decoration: none;
-  border: 1px solid var(--teal); border-radius: var(--r-sm); background: rgba(62, 140, 134, 0.08);
+  border: 1px solid var(--teal); border-radius: var(--r-sm); background: rgba(155, 168, 171, 0.06);
 }
 .time-slot strong { font-family: var(--font-display); font-size: var(--step-1); font-variant-numeric: tabular-nums; }
 .time-slot span { font-size: var(--step--1); color: var(--rose); }
-.time-slot:hover { background: rgba(62, 140, 134, 0.22); }
+.time-slot:hover { background: rgba(155, 168, 171, 0.16); }
 
 /* ---------- Seat selection ---------- */
 .seats-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -206,7 +207,7 @@ div.poster::before {
 .screen-wrap { position: relative; width: min(680px, 90%); margin: 0 auto 36px; text-align: center; }
 .screen-arc {
   height: 34px; border-top: 4px solid var(--paper); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  filter: drop-shadow(0 -10px 24px rgba(242, 230, 204, 0.25));
+  filter: drop-shadow(0 -10px 24px rgba(204, 208, 207, 0.25));
 }
 .screen-label { font-size: var(--step--1); color: var(--rose-dim); }
 .seat-rows { display: grid; gap: 8px; justify-content: center; width: max-content; margin: 0 auto; padding: 0 12px; }
@@ -227,10 +228,10 @@ div.poster::before {
   content: ''; position: absolute; left: 4px; right: 4px; bottom: 3px; height: 1.5px; background: var(--seat); opacity: 0.5;
 }
 .seat-aisle { margin-left: 22px; }
-.seat-available:hover { background: rgba(62, 140, 134, 0.25); color: var(--paper); }
+.seat-available:hover { background: rgba(155, 168, 171, 0.18); color: var(--paper); }
 .seat-selected { --seat: var(--marigold); background: var(--marigold); color: var(--plum); font-weight: 700; transform: translateY(-2px); }
 .seat-selected::after { background: var(--plum); opacity: 0.35; }
-.seat-held { --seat: var(--rose-dim); background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(156, 122, 136, 0.35) 4px 6px); color: transparent; cursor: not-allowed; }
+.seat-held { --seat: var(--rose-dim); background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(155, 168, 171, 0.4) 4px 6px); color: transparent; cursor: not-allowed; }
 .seat-booked { --seat: var(--sold); background: var(--sold); color: transparent; cursor: not-allowed; opacity: 0.7; }
 .seat-booked::after { opacity: 0; }
 .seat-legend { list-style: none; margin: 28px 0 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 24px; font-size: var(--step--1); color: var(--rose); }
@@ -259,10 +260,10 @@ div.poster::before {
 .ticket-skeleton { height: 210px; background: var(--velvet); }
 .ticket-main { padding: 22px 26px; min-width: 0; }
 .ticket-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: var(--step--1); }
-.ticket-house { font-family: var(--font-display); font-weight: 800; color: var(--marigold-deep); letter-spacing: -0.01em; }
-.ticket-status { padding: 2px 10px; border-radius: 999px; background: rgba(42, 22, 32, 0.08); font-weight: 600; }
-.ticket-confirmed .ticket-status { background: rgba(62, 140, 134, 0.18); color: #245c58; }
-.ticket-pending .ticket-status { background: rgba(229, 162, 58, 0.25); color: #7a4e0c; }
+.ticket-house { font-family: var(--font-display); font-weight: 800; color: var(--paper-ink); letter-spacing: -0.01em; }
+.ticket-status { padding: 2px 10px; border-radius: 999px; background: rgba(6, 20, 27, 0.08); font-weight: 600; }
+.ticket-confirmed .ticket-status { background: rgba(36, 92, 88, 0.16); color: #1f524e; }
+.ticket-pending .ticket-status { background: rgba(74, 92, 106, 0.2); color: #253745; }
 .ticket-expired .ticket-status, .ticket-failed .ticket-status, .ticket-refund_required .ticket-status { background: rgba(176, 64, 52, 0.14); color: #8a2f25; }
 .ticket-title { font-size: var(--step-2); font-weight: 800; letter-spacing: -0.02em; margin: 12px 0 16px; }
 .ticket-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; }
@@ -270,14 +271,14 @@ div.poster::before {
 .ticket-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ticket-code { margin-top: 16px; font-weight: 600; letter-spacing: 0.08em; font-size: var(--step--1); color: var(--paper-muted); }
 .ticket-stub {
-  border-left: 2px dashed rgba(42, 22, 32, 0.28); padding: 18px; display: grid; place-items: center; text-align: center;
+  border-left: 2px dashed rgba(6, 20, 27, 0.28); padding: 18px; display: grid; place-items: center; text-align: center;
 }
 .ticket-expired, .ticket-failed, .ticket-refund_required { opacity: 0.78; }
 .stub-qr { width: 128px; height: 128px; mix-blend-mode: multiply; }
 .stub-timer { display: grid; gap: 4px; font-size: var(--step--1); color: var(--paper-muted); }
 .stub-timer strong { font-family: var(--font-display); font-size: 2rem; color: var(--paper-ink); font-variant-numeric: tabular-nums; }
 .stub-timer.urgent strong { color: #b04034; }
-.stub-done { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); transform: rotate(-8deg); border: 2px solid currentColor; padding: 4px 10px; border-radius: 6px; color: #245c58; }
+.stub-done { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); transform: rotate(-8deg); border: 2px solid currentColor; padding: 4px 10px; border-radius: 6px; color: #1f524e; }
 .muted-stub { color: var(--paper-muted); }
 .stub-action { display: grid; gap: 2px; text-decoration: none; font-weight: 700; background: var(--marigold); color: var(--plum); padding: 12px 16px; border-radius: var(--r-sm); }
 .stub-action small { font-weight: 500; font-size: 0.75rem; }
@@ -347,7 +348,7 @@ input:focus-visible { outline-offset: 0; }
   .row-label { width: 14px; }
   .seat-aisle { margin-left: 10px; }
   .ticket { grid-template-columns: 1fr; -webkit-mask: none; mask: none; }
-  .ticket-stub { border-left: 0; border-top: 2px dashed rgba(42, 22, 32, 0.28); padding: 16px; }
+  .ticket-stub { border-left: 0; border-top: 2px dashed rgba(6, 20, 27, 0.28); padding: 16px; }
   .ticket-main { padding: 18px 20px; }
   .buy-bar-inner { padding: 12px 16px; }
   .toasts { bottom: 88px; }
