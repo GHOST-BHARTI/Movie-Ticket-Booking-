@@ -6,7 +6,7 @@ import { dayLabel, time, runtime, rupees } from '../lib/format.js';
 
 export default function Home() {
   const [movies, setMovies] = useState(null);
-  const [shows, setShows] = useState({});
+  const [shows, setShows] = useState(null); // null until every film's showtimes have loaded
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
   const [slow, setSlow] = useState(false);
@@ -35,7 +35,7 @@ export default function Home() {
 
   // The next few screenings across every film, soonest first: the board at the door.
   const board = useMemo(() => {
-    if (!movies) return [];
+    if (!movies || !shows) return [];
     const byId = Object.fromEntries(movies.map((m) => [m._id, m]));
     return Object.values(shows)
       .flat()
@@ -80,12 +80,12 @@ export default function Home() {
           )}
         </div>
         <ol className="board-list">
-          {!movies &&
+          {(!movies || !shows) &&
             Array.from({ length: 4 }, (_, i) => (
               <li key={i} className="board-row skeleton-row" aria-hidden="true" />
             ))}
-          {movies && board.length === 0 && (
-            <li className="board-empty">No upcoming shows yet. Run <code>npm run seed</code> in the server folder.</li>
+          {movies && shows && board.length === 0 && (
+            <li className="board-empty">No shows scheduled right now. Check back soon.</li>
           )}
           {board.map((s) => (
             <li key={s._id}>
@@ -131,7 +131,7 @@ export default function Home() {
               </div>
             ))}
           {filtered.map((m) => {
-            const count = shows[m._id]?.length;
+            const count = shows?.[m._id]?.length;
             return (
               <Link key={m._id} to={`/movies/${m._id}`} className="film-card">
                 <Poster movie={m} />

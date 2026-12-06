@@ -46,7 +46,7 @@ export default function TicketStub({ title, startsAt, screen, seats, amount, sta
           </div>
           {amount != null && (
             <div>
-              <dt>Paid</dt>
+              <dt>{status === 'CONFIRMED' || status === 'REFUND_REQUIRED' ? 'Paid' : 'Total'}</dt>
               <dd>{rupees(amount)}</dd>
             </div>
           )}
