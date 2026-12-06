@@ -45,7 +45,7 @@
 *::after { box-sizing: border-box; }
 /* Always reserve the scrollbar's space, so centred content doesn't jump sideways
    when moving between short pages (no scrollbar) and long ones. */
-html { scrollbar-gutter: stable; background: var(--plum); }
+html { overflow-y: scroll; background: var(--plum); }
 body { margin: 0; min-height: 100vh; background: var(--plum); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
